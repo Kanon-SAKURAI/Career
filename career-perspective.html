@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キャリアと、キャリア観。| 櫻井 霞穏</title>
+<style>
+  :root{
+    --bg:#141418;
+    --bg2:#191920;
+    --card:#1f1f27;
+    --card2:#26262f;
+    --line:#33333e;
+    --text:#f0eee8;
+    --muted:#9a97a2;
+    --accent:#c9a063;
+    --accent-dim:rgba(201,160,99,.14);
+    --red:#c96b63;
+    --red-dim:rgba(201,107,99,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",'Noto Sans JP',system-ui,sans-serif;
+    line-height:1.75;
+    font-size:15px;
+  }
+  ::selection{background:var(--accent);color:#141418;}
+
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* ===== nav ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,20,24,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:880px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .nav-name{font-weight:700;font-size:13px;letter-spacing:.08em;margin-right:auto;}
+  .nav-name span{color:var(--accent);}
+  nav a{
+    color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.05em;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--accent);}
+
+  /* ===== hero ===== */
+  header{
+    position:relative;overflow:hidden;
+    padding:110px 0 90px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-orb{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(201,160,99,.22), rgba(201,160,99,0) 68%);
+    pointer-events:none;
+  }
+  .orb1{width:640px;height:640px;top:-280px;right:-180px;}
+  .orb2{width:380px;height:380px;bottom:-200px;right:60px;opacity:.6;}
+  .eyebrow{
+    font-family:Georgia,serif;
+    color:var(--accent);font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.25;letter-spacing:.01em;
+  }
+  .hero-sub{color:var(--muted);margin-top:18px;font-size:16px;}
+  .hero-meta{margin-top:44px;font-size:13px;color:var(--muted);}
+  .hero-meta b{color:var(--text);font-size:15px;margin-right:10px;}
+
+  /* ===== sections ===== */
+  section{padding:76px 0 12px;}
+  .sec-eyebrow{
+    font-family:Georgia,serif;
+    color:var(--accent);font-size:11px;letter-spacing:.38em;text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  h2{font-size:clamp(22px,3.4vw,30px);font-weight:800;line-height:1.4;margin-bottom:8px;}
+  .sec-lede{color:var(--muted);font-size:14px;margin-bottom:34px;}
+
+  /* ===== details / accordion ===== */
+  details{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin-bottom:14px;
+    overflow:hidden;
+    transition:border-color .25s, background .25s;
+  }
+  details[open]{border-color:rgba(201,160,99,.45);}
+  details.danger[open]{border-color:rgba(201,107,99,.55);}
+  summary{
+    list-style:none;cursor:pointer;
+    display:flex;align-items:center;gap:14px;
+    padding:18px 20px;
+    user-select:none;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary:hover{background:rgba(255,255,255,.02);}
+  .chev{
+    margin-left:auto;flex:none;
+    width:22px;height:22px;border-radius:50%;
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    color:var(--muted);font-size:11px;
+    transition:transform .25s, color .25s, border-color .25s;
+  }
+  details[open] .chev{transform:rotate(90deg);color:var(--accent);border-color:var(--accent);}
+  details.danger[open] .chev{color:var(--red);border-color:var(--red);}
+  .d-body{
+    padding:4px 20px 22px 20px;
+    border-top:1px solid var(--line);
+    padding-top:16px;
+    color:#cfccd6;
+    font-size:14px;
+  }
+  .d-body ul{margin:8px 0 0 2px;list-style:none;}
+  .d-body li{padding-left:18px;position:relative;margin-bottom:8px;}
+  .d-body li::before{
+    content:"";position:absolute;left:2px;top:.72em;
+    width:5px;height:5px;border-radius:50%;background:var(--accent);
+  }
+  details.danger .d-body li::before{background:var(--red);}
+  .talk{
+    margin-top:14px;padding:12px 14px;border-radius:10px;
+    background:var(--accent-dim);
+    font-size:13px;color:#e6ddca;
+  }
+  .talk b{color:var(--accent);font-size:11px;letter-spacing:.2em;display:block;margin-bottom:4px;}
+  details.danger .talk{background:var(--red-dim);color:#ead2cf;}
+  details.danger .talk b{color:var(--red);}
+
+  .tagchip{
+    flex:none;font-size:11px;font-weight:700;letter-spacing:.1em;
+    color:var(--accent);background:var(--accent-dim);
+    padding:3px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .tagchip.red{color:var(--red);background:var(--red-dim);}
+  .s-title{font-weight:700;font-size:15.5px;}
+  .s-sub{color:var(--muted);font-size:12px;margin-top:1px;}
+
+  /* ===== profile grid ===== */
+  .profile-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;}
+  .p-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;}
+  .p-row{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);}
+  .p-row:last-child{border-bottom:none;}
+  .p-label{flex:none;width:84px;color:var(--accent);font-size:11.5px;font-weight:700;letter-spacing:.12em;padding-top:4px;}
+  .p-val{font-weight:700;font-size:15px;}
+  .p-note{color:var(--muted);font-size:12px;font-weight:400;margin-top:2px;}
+  .hobbies{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;}
+  .hobby{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;display:flex;align-items:center;gap:10px;
+    font-weight:700;font-size:13.5px;
+    transition:border-color .2s, transform .2s;
+  }
+  .hobby:hover{border-color:rgba(201,160,99,.5);transform:translateY(-2px);}
+  .hobby span{font-size:17px;}
+
+  /* ===== timeline ===== */
+  .tl{position:relative;padding-left:26px;}
+  .tl::before{
+    content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(var(--line), var(--line) 78%, var(--red));
+  }
+  .tl details{margin-left:0;position:relative;}
+  .tl details::before{
+    content:"";position:absolute;left:-25px;top:26px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--accent);border:3px solid var(--bg);
+  }
+  .tl details.danger::before{background:var(--red);}
+
+  /* ===== flow (origin / turning point) ===== */
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:26px;}
+  .flow-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;
+    transition:border-color .2s;
+  }
+  .flow-card:hover{border-color:rgba(201,160,99,.45);}
+  .flow-tag{font-family:Georgia,serif;font-size:10px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;}
+  .flow-t{font-weight:800;font-size:16.5px;margin:8px 0 8px;}
+  .flow-d{color:var(--muted);font-size:12.5px;line-height:1.7;}
+  .flow-arrow{align-self:center;color:var(--accent);font-size:20px;font-weight:700;}
+  .ext{color:var(--accent);text-decoration:none;border-bottom:1px dashed rgba(201,160,99,.5);font-size:13px;}
+  .ext:hover{border-bottom-style:solid;}
+  .flow-note{color:var(--muted);font-size:12.5px;}
+
+  /* ===== compare ===== */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px;}
+  .cmp{border-radius:14px;padding:24px;border:1px solid var(--line);background:var(--card);}
+  .cmp.bad{background:#241d20;border-color:rgba(201,107,99,.45);}
+  .cmp h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .cmp.good h3{color:var(--accent);}
+  .cmp.bad h3{color:var(--red);}
+  .cmp ul{list-style:none;}
+  .cmp li{padding-left:18px;position:relative;margin-bottom:10px;font-size:13.5px;}
+  .cmp li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--accent);}
+  .cmp.bad li::before{background:var(--red);}
+  .cmp-footer{
+    text-align:center;color:var(--muted);font-weight:700;font-size:14px;
+    padding:6px 0 0;
+  }
+
+  /* ===== big quote ===== */
+  .bigquote{
+    text-align:center;
+    font-size:clamp(20px,3.4vw,28px);
+    font-weight:800;color:var(--accent);
+    padding:34px 10px;
+    letter-spacing:.02em;
+  }
+  .bigquote.red{color:var(--red);}
+  .bigquote small{display:block;font-size:13px;color:var(--muted);font-weight:400;letter-spacing:.1em;margin-bottom:10px;}
+
+  /* ===== collision ===== */
+  .collide{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:10px 0 26px;}
+  .col-card{border-radius:14px;padding:20px 22px;border:1px solid;}
+  .col-card .k{font-size:11px;font-weight:700;letter-spacing:.2em;margin-bottom:6px;}
+  .col-card .v{font-size:22px;font-weight:800;}
+  .col-card.red{border-color:rgba(201,107,99,.6);background:#241d20;}
+  .col-card.red .k{color:var(--red);}
+  .col-card.gold{border-color:rgba(201,160,99,.55);background:var(--card);}
+  .col-card.gold .k{color:var(--accent);}
+  .vs{align-self:center;color:var(--red);font-weight:800;font-size:14px;letter-spacing:.1em;}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;}
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;font-size:12.5px;font-weight:700;color:#d8d5de;
+    display:flex;align-items:center;gap:8px;
+  }
+  .chip i{font-style:normal;color:var(--red);}
+  .footnote{color:var(--muted);font-size:12.5px;}
+
+  /* ===== crossroads ===== */
+  .lost{
+    display:grid;grid-template-columns:1.1fr auto 1fr;gap:16px;align-items:stretch;margin-bottom:8px;
+  }
+  .lost-arrow{align-self:center;text-align:center;color:var(--muted);font-size:12px;}
+  .lost-arrow div{color:var(--red);font-size:22px;font-weight:800;margin-top:4px;}
+  .lost-card{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--card);}
+  .lost-card.red{background:#241d20;border-color:rgba(201,107,99,.5);}
+  .lost-card h3{font-size:14.5px;margin-bottom:12px;}
+  .lost-card.red .big{font-size:20px;font-weight:800;line-height:1.5;margin-bottom:10px;}
+  .lost-card .sub{color:var(--muted);font-size:12.5px;}
+  .lost-card ul{list-style:none;}
+  .lost-card li{padding-left:18px;position:relative;margin-bottom:9px;font-size:13.5px;}
+  .lost-card li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--accent);}
+
+  /* ===== closing ===== */
+  .closing{
+    border-top:1px solid var(--line);
+    margin-top:70px;padding:90px 0 100px;
+    position:relative;overflow:hidden;
+  }
+  .closing h2{font-size:clamp(26px,4.6vw,40px);}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 26px;}
+  .opt{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px;font-weight:700;font-size:14.5px;
+    display:flex;align-items:center;gap:10px;
+    transition:border-color .2s, transform .2s;
+  }
+  .opt:hover{border-color:rgba(201,160,99,.5);transform:translateY(-2px);}
+  .opt span{font-size:18px;}
+  .closing p{color:var(--muted);}
+
+  /* ===== controls ===== */
+  .controls{display:flex;gap:10px;margin-bottom:18px;}
+  .controls button{
+    background:transparent;border:1px solid var(--line);color:var(--muted);
+    font:inherit;font-size:11.5px;letter-spacing:.08em;
+    padding:6px 14px;border-radius:999px;cursor:pointer;
+    transition:color .2s,border-color .2s;
+  }
+  .controls button:hover{color:var(--accent);border-color:var(--accent);}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:34px 0 44px;color:var(--muted);font-size:12px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+
+  @media (max-width:720px){
+    .profile-grid,.compare,.flow,.collide,.lost{grid-template-columns:1fr;}
+    .flow-arrow{transform:rotate(90deg);justify-self:center;}
+    .vs{justify-self:center;}
+    .lost-arrow div{transform:rotate(90deg);display:inline-block;}
+    .opts{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-name">SAKURAI <span>KANON</span></div>
+    <a href="#profile">自己紹介</a>
+    <a href="#career">キャリア</a>
+    <a href="#origin">原点</a>
+    <a href="#reflection">実感</a>
+    <a href="#turning">転機</a>
+    <a href="#now">現在地</a>
+    <a href="#crossroads">岐路</a>
+    <a href="#voices">ご意見</a>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="wrap">
+    <div class="eyebrow">Career &amp; Perspective</div>
+    <h1>キャリアと、<br>キャリア観。</h1>
+    <p class="hero-sub">これまでの歩みと、いま立っている岐路について。</p>
+    <p class="hero-meta"><b>櫻井 霞穏</b> 2026.07</p>
+  </div>
+</header>
+
+<!-- ============ PROFILE ============ -->
+<section id="profile">
+  <div class="wrap">
+    <div class="sec-eyebrow">Profile</div>
+    <h2>自己紹介</h2>
+    <p class="sec-lede">まずはさらっと。</p>
+
+    <div class="profile-grid">
+      <div class="p-card">
+        <div class="p-row">
+          <div class="p-label">名前</div>
+          <div><div class="p-val">櫻井 霞穏(さくらい かのん)</div><div class="p-note">※ 結婚に伴い改姓</div></div>
+        </div>
+        <div class="p-row">
+          <div class="p-label">生まれ</div>
+          <div><div class="p-val">1997.2.3</div><div class="p-note">大阪府門真市出身</div></div>
+        </div>
+        <div class="p-row">
+          <div class="p-label">最終学歴</div>
+          <div><div class="p-val">大阪大学大学院(心理学系)</div></div>
+        </div>
+        <div class="p-row">
+          <div class="p-label">家族</div>
+          <div><div class="p-val">妻 / 父・母 / 姉(双子) / トリ 2羽</div></div>
+        </div>
+      </div>
+      <div class="hobbies">
+        <div class="hobby"><span>📷</span>カメラ</div>
+        <div class="hobby"><span>🫖</span>紅茶</div>
+        <div class="hobby"><span>♨️</span>サウナ</div>
+        <div class="hobby"><span>⌚</span>時計</div>
+        <div class="hobby"><span>📚</span>読書</div>
+        <div class="hobby"><span>🧵</span>皮革</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAREER ============ -->
+<section id="career">
+  <div class="wrap">
+    <div class="sec-eyebrow">Career</div>
+    <h2>ソフトバンクでの5年間</h2>
+    <p class="sec-lede">2021年 新卒入社。営業 → 商材企画 → 経営企画と、現場から経営中枢へ。各項目は開くと詳細が見られます。</p>
+
+    <div class="controls">
+      <button onclick="toggleAll('#career', true)">すべて開く</button>
+      <button onclick="toggleAll('#career', false)">すべて閉じる</button>
+    </div>
+
+    <div class="tl">
+      <details>
+        <summary>
+          <span class="tagchip">2021 – 2023</span>
+          <div><div class="s-title">法人マーケティング本部|インサイドセールス</div><div class="s-sub">キャリアの立ち上がり</div></div>
+          <span class="chev">▸</span>
+        </summary>
+        <div class="d-body">
+          <ul>
+            <li>ENT(大手法人)向けの戦略商材拡販</li>
+          </ul>
+          <div class="talk"><b>TALK</b>現場の最前線からスタート。仕事の基礎体力と「法人のリアル」をここで身につけた。</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="tagchip">2023 – 2025.9</span>
+          <div><div class="s-title">法人P&amp;S本部|人流担当</div><div class="s-sub">Agoop人流商材の企画</div></div>
+          <span class="chev">▸</span>
+        </summary>
+        <div class="d-body">
+          <ul>
+            <li>Agoop人流商材の企画</li>
+            <li>新機能の建て付け / 新規事業の建て付け</li>
+            <li>プロモーション業務全般(主幹)</li>
+          </ul>
+          <div class="talk"><b>TALK</b>「売る側」から「つくる側」へ。商材の企画からプロモーションまで一気通貫で主幹した時期。</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="tagchip">2025.9 – 2026.7</span>
+          <div><div class="s-title">法人事業戦略本部|経営企画</div><div class="s-sub">経営中枢への接近</div></div>
+          <span class="chev">▸</span>
+        </summary>
+        <div class="d-body">
+          <ul>
+            <li>中期経営計画の策定と推進(M&amp;A検討 / 組織人事戦略検討)</li>
+            <li>常務会の推進運営</li>
+            <li>本部長会議の推進運営</li>
+          </ul>
+          <div class="talk"><b>TALK</b>これ以上ないほど経営に接近できた一方、「不毛な割に過酷」な経営企画仕草への疲弊と、働きの先にある社会還元への猜疑心が募った時期でもある。</div>
+        </div>
+      </details>
+
+      <details class="danger">
+        <summary>
+          <span class="tagchip red">2026.7 –</span>
+          <div><div class="s-title">AIサイバー防衛室</div><div class="s-sub">突然の内示 — 詳細は「現在地」へ</div></div>
+          <span class="chev">▸</span>
+        </summary>
+        <div class="d-body">
+          <ul>
+            <li>孫氏特命のチーム</li>
+            <li>業務内容の 5W1H は何も未定</li>
+          </ul>
+          <div class="talk"><b>TALK</b>今日の本題。ここでは「今月、突然内示が出た」とだけ。</div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORIGIN ============ -->
+<section id="origin">
+  <div class="wrap">
+    <div class="sec-eyebrow">Origin</div>
+    <h2>キャリアの原点 ── 研究者志望からの就職</h2>
+    <p class="sec-lede">夢を「捨てた」のではなく、「抱いたまま」就職した。ここが後半に効いてくる。</p>
+
+    <div class="flow">
+      <div class="flow-card">
+        <div class="flow-tag">Student</div>
+        <div class="flow-t">研究者志望</div>
+        <div class="flow-d">学生時代は博士後期課程まで進むつもりだった。</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="flow-tag">Turning</div>
+        <div class="flow-t">TURE-TECH に参加</div>
+        <div class="flow-d">「面白そう」で受けた、ソフトバンクの地方創生インターン。</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="flow-tag">2021</div>
+        <div class="flow-t">就職を選択</div>
+        <div class="flow-d">研究者への夢は抱いたまま、ソフトバンクへ入社。</div>
+      </div>
+    </div>
+    <p class="flow-note">TURE-TECH(公式):<a class="ext" href="https://www.softbank.jp/recruit/graduate/recruit/ture-tech/" target="_blank" rel="noopener">softbank.jp/recruit/graduate/recruit/ture-tech/</a></p>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section id="reflection">
+  <div class="wrap">
+    <div class="sec-eyebrow">Reflection</div>
+    <h2>5年間の実感 ── 恵まれた環境と、拭えない違和感</h2>
+    <p class="sec-lede">この左右の対比が、今日の話の核。</p>
+
+    <div class="compare">
+      <div class="cmp good">
+        <h3>🤍 恵まれていたもの</h3>
+        <ul>
+          <li>やりがいのある仕事内容</li>
+          <li>上司・同僚の人柄の良さ</li>
+          <li>激務だが、中抜けや休みは柔軟に取れる</li>
+          <li>これ以上ない「経営への接近」の機会</li>
+        </ul>
+      </div>
+      <div class="cmp bad">
+        <h3>⚠️ 感じ続けた違和感</h3>
+        <ul>
+          <li>創業者由来の、ネオリベ風味な社風</li>
+          <li>「短期で数字にならない営みは無意味」という空気の充満</li>
+          <li>働きの先にある社会還元への猜疑心</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cmp-footer">── 「血の色の違い」を感じながらも、残る理由が上回ってきた5年間</p>
+
+    <details style="margin-top:22px;">
+      <summary>
+        <span class="tagchip">補足</span>
+        <div><div class="s-title">これまでも、去ろうと思ったことは何度かある</div></div>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="d-body">
+        <p>特に経営企画に移ってからは、「不毛な割に過酷な業務」へのネガティブな感情や、自分の働きの先にある社会還元への猜疑心が高まることが多々あり、その都度悩んだ。</p>
+        <p style="margin-top:8px;">それでも残ってきたのは──</p>
+        <ul>
+          <li>周りが本当にいい人たちばかりだった</li>
+          <li>激務だが、必要に応じて中抜けや休みが取れる柔軟さがあった</li>
+          <li>これほど経営に接近できる機会はない、という判断</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ TURNING POINT ============ -->
+<section id="turning">
+  <div class="wrap">
+    <div class="sec-eyebrow">Turning Point</div>
+    <h2>結婚がもたらした、問い直し</h2>
+
+    <div class="bigquote">「 人生の最大の力点は、仕事ではないのでは 」</div>
+
+    <div class="flow">
+      <div class="flow-card">
+        <div class="flow-tag">2025</div>
+        <div class="flow-t">昨年、結婚</div>
+        <div class="flow-d">わかりやすい「仕事へのコミット」に置いてきた価値観が揺らぐ。</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="flow-tag">Push</div>
+        <div class="flow-t">妻からの発破</div>
+        <div class="flow-d">「やりたいことがあるなら、やらない手はない」</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="flow-tag">Restart</div>
+        <div class="flow-t">研究者への道を再開</div>
+        <div class="flow-d">働きながら長期履修制度で大学院進学を志す(院試:2026.9)。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOW ============ -->
+<section id="now">
+  <div class="wrap">
+    <div class="sec-eyebrow">Now</div>
+    <h2>突然の内示 ── AIサイバー防衛室へ</h2>
+    <p class="sec-lede">院試対策のため、上司(君野さん)と働き方の調整を相談していた──まさにその矢先の発令。</p>
+
+    <div class="chips">
+      <div class="chip"><i>⚡</i>孫氏特命のチーム</div>
+      <div class="chip"><i>⏱</i>通常ルール外のスピード発令</div>
+      <div class="chip"><i>?</i>業務の 5W1H は何も未定</div>
+    </div>
+
+    <div class="bigquote red"><small>唯一決まっているのは ──</small>「 3000社に、9月までに導入せよ 」</div>
+
+    <div class="collide">
+      <div class="col-card red">
+        <div class="k">導入期限</div>
+        <div class="v">3000社 × 9月</div>
+      </div>
+      <div class="vs">衝 突</div>
+      <div class="col-card gold">
+        <div class="k">大学院 院試</div>
+        <div class="v">試験日は 9月</div>
+      </div>
+    </div>
+
+    <details class="danger">
+      <summary>
+        <span class="tagchip red">詳細</span>
+        <div><div class="s-title">なぜ「とてもではない」のか</div></div>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="d-body">
+        <ul>
+          <li>業務が未定のまま期限だけが決まっている、異常な立ち上げ環境</li>
+          <li>家族時間も、院試対策も、入学後の研究時間も取れない働き方が確実視される</li>
+          <li>院試(9月)と「3000社×9月」の相性が最悪 ── 時期が真正面から衝突</li>
+        </ul>
+        <div class="talk"><b>TALK</b>もともと現状ですら「修羅のような働き方」で、調整を相談していた段階。そこにこの内示が重なった。</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CROSSROADS ============ -->
+<section id="crossroads">
+  <div class="wrap">
+    <div class="sec-eyebrow">Crossroads</div>
+    <h2>繋ぎ止めてきたもの、失われるもの</h2>
+    <p class="sec-lede">残る判断を支えてきた3つの理由が、今回の異動ですべて失われる見込み。</p>
+
+    <div class="lost">
+      <div class="lost-card">
+        <h3 style="color:var(--accent);">これまで残ってきた理由</h3>
+        <ul>
+          <li>本当にいい人たちに囲まれた環境</li>
+          <li>臨機応変に休める柔軟さ</li>
+          <li>経営にここまで接近できる機会</li>
+        </ul>
+      </div>
+      <div class="lost-arrow">今回の異動で<div>→</div></div>
+      <div class="lost-card red">
+        <div class="big">その全てが、<br>失われる見込み</div>
+        <div class="sub">家族時間も大学院も両立できない働き方が確実視。もともとの思想の違いも含めて。</div>
+      </div>
+    </div>
+
+    <div class="bigquote red">もはや、自分をSBへ繋ぎ止める理由が見当たらない</div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<div class="closing">
+  <div class="hero-orb orb2" style="left:-160px;bottom:-220px;right:auto;"></div>
+  <div class="wrap">
+    <div class="sec-eyebrow">Question</div>
+    <h2>人生の力点を、どこに置くか。</h2>
+    <div class="opts">
+      <div class="opt"><span>🤍</span>家族との時間</div>
+      <div class="opt"><span>📖</span>研究者への道</div>
+      <div class="opt"><span>💼</span>仕事</div>
+    </div>
+    <p>この問いを起点に、退職も含めて進退を検討中。ここから先は、対話の時間に。</p>
+  </div>
+</div>
+
+<!-- ============ VOICES ============ -->
+<section id="voices" style="border-top:1px solid var(--line);padding-top:70px;">
+  <div class="wrap">
+    <div class="sec-eyebrow">Voices</div>
+    <h2>すでに相談した人からのご意見</h2>
+    <p class="sec-lede">進退について、すでに相談した方の視点。開くと具体的な意見が見られます。</p>
+
+    <details open>
+      <summary>
+        <span class="tagchip">残留寄り</span>
+        <div><div class="s-title">成松さん</div><div class="s-sub">クックパッド 初代CFO ── 「残留した方がいいのでは?」の観点から</div></div>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="d-body">
+        <ul>
+          <li><b>希少性の逆転:</b>AIサイバー防衛室は「今しか取れないカード」。大学院や家族はそうでもない分、前者の方が貴重かも?</li>
+          <li><b>市場価値:</b>AIサイバー防衛室での働きは、今後のAI社会においてきっと高価値訴求できるはず。</li>
+          <li><b>判断軸の提示:</b>(カノンが逃げてるとは言わないが)自分は物事を判断するとき「これは逃げか、そうでないか」を軸に決める。どうか?</li>
+          <li><b>期限を切る:</b>「半年だけ」「一年だけ」と決めてやり切れば、送り出した上司の顔も立つ。「誰とするか」に価値を置く働き方に沿った、<b>“ソフトバンクの卒業”</b>になるのでは?</li>
+        </ul>
+        <div class="talk"><b>TALK</b>反対意見ではなく、「辞めるにしても、辞め方・タイミングの設計はあり得る」という視点として受け取っている。</div>
+      </div>
+    </details>
+
+    <details open class="danger">
+      <summary>
+        <span class="tagchip red">残留に慎重</span>
+        <div><div class="s-title">妻</div><div class="s-sub">一番近くで、この1年半の働き方を見てきた立場から</div></div>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="d-body">
+        <ul>
+          <li><b>時期の整理:</b>院進学自体は来年4月だし、まだ合格をもらっているわけでもない ── 今年は残ってもいい気はする。</li>
+          <li><b>ただし:</b>ここ1年半の働き方を見て、文化とのミスマッチも含めて本当に苦しそうだった。ますます深く潜るのは大丈夫か?</li>
+          <li><b>気質への懸念:</b>カノンは「同じチームの人が大変そうだ」と思ったら、自分が苦しくても拾いに行く気質がある。残るなら心を鬼にしてそれをやめないといけないが、やれるのか?</li>
+          <li><b>PoD制のリスク:</b>チームにカノンの役割はカノンしかいない。ただでさえ未経験なのに、全責任を負わされる環境に放り込まれて大丈夫か? 責任感が仇になり、心を壊さないか?(「やらないといけない」と強く思うのにやれず、パンクしないか)</li>
+        </ul>
+        <div class="talk"><b>TALK</b>唯一「今年は残ってもいい」と時期の余地を示しつつ、残った場合のリスクを最も具体的に指摘している。判断の重みとしては一番大きい声。</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:8px;">
+    <span>SAKURAI KANON ── Career &amp; Perspective</span>
+    <span>2026.07</span>
+  </div>
+</footer>
+
+<script>
+function toggleAll(sel, open){
+  document.querySelectorAll(sel + " details").forEach(d => d.open = open);
+}
+</script>
+</body>
+</html>
